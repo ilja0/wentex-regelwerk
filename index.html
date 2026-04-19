@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wentex City - Regelwerk</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --panel-2: #171717;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #e11d2e;
+      --accent-soft: rgba(225, 29, 46, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(225, 29, 46, 0.18), transparent 35%),
+        linear-gradient(180deg, #111 0%, var(--bg) 30%, #020202 100%);
+      color: var(--text);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      padding: 120px 32px 96px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+    }
+
+    .hero::before {
+      content: "WENTEX CITY WENTEX CITY WENTEX CITY WENTEX CITY";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 200%;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+      animation: slide 22s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 8vw, 4.8rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: min(1180px, calc(100% - 80px));
+      margin: 56px auto 80px;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+      padding: 22px 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1.02rem;
+    }
+
+    .rule {
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .rule-button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .rule-button:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .rule-title {
+      font-size: 1.35rem;
+      color: #ff4a57;
+    }
+
+    .rule-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      font-size: 1.3rem;
+      transition: transform 0.25s ease;
+    }
+
+    .rule.active .rule-icon {
+      transform: rotate(45deg);
+    }
+
+    .rule-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .rule.active .rule-content {
+      grid-template-rows: 1fr;
+    }
+
+    .rule-content-inner {
+      overflow: hidden;
+    }
+
+    .rule-content-inner p {
+      padding: 0 30px 28px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.02rem;
+    }
+
+    .rule-list {
+      padding: 0 30px 28px 52px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .rule-list li + li {
+      margin-top: 12px;
+    }
+
+    .rule-subtitle {
+      padding: 0 30px 10px;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    @keyframes slide {
+      from {
+        transform: translate(-10%, -50%);
+      }
+
+      to {
+        transform: translate(-60%, -50%);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        padding-top: 80px;
+        padding-bottom: 60px;
+      }
+
+      .wrapper {
+        width: min(920px, calc(100% - 32px));
+        margin: 36px auto 56px;
+      }
+
+      .rule-button {
+        padding: 18px 18px;
+      }
+
+      .rule-content-inner p {
+        padding: 0 18px 18px;
+      }
+
+      .rule-list {
+        padding: 0 18px 18px 34px;
+      }
+
+      .rule-subtitle {
+        padding: 0 18px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Wentex City</h1>
+    <p>
+      Offizielles Regelwerk. Klicke auf einen Bereich, um die jeweiligen Regeln anzuzeigen.
+    </p>
+  </header>
+
+  <main class="wrapper">
+    <section class="intro">
+      Diese Version ist fuer eine PC-Ansicht aufgebaut: grosse Flaechen, breite Inhalte und klare aufklappbare
+      Regelpunkte. Die Texte unten kannst du spaeter einfach mit deinen echten Serverregeln ersetzen.
+    </section>
+
+    <section class="rule active">
+      <button class="rule-button" type="button" aria-expanded="true">
+        <span class="rule-title">§ 1. Allgemeines</span>
+        <span class="rule-icon">+</span>
+      </button>
+      <div class="rule-content">
+        <div class="rule-content-inner">
+          <ol class="rule-list">
+            <li>§1.1 | Den Anweisungen des Serverteams ist jederzeit Folge zu leisten. Aenderungen am Regelwerk werden im entsprechenden Channel bekannt gegeben und sind eigenstaendig zu verfolgen.</li>
+            <li>§1.2 | Das Mindestalter fuer den Server Wentex betraegt 14 Jahre. Ausnahmen koennen bei nachweislich reifer Stimme gemacht werden.</li>
+            <li>§1.3 | Im Support ist ein respektvoller Umgang Pflicht. Jeder laesst sein Gegenueber ausreden.</li>
+            <li>§1.4 | Ein funktionierendes Mikrofon ohne stoerende Geraeusche sowie eine klare Verstaendlichkeit sind Voraussetzung. Stimmverzerrer sind erlaubt, solange sie realistisch klingen und eine Vollmaskierung getragen wird.</li>
+            <li>§1.5 | Begriffe wie "Suppe", "Online", "Taste", "Suppenkueche", "Safezone", "Ich bin im Kopf" o.Ae. sind untersagt. Situationen sind vollstaendig im Roleplay auszuspielen.</li>
+            <li>§1.6 | Das gezielte Ausnutzen von Regelgrauzonen ist verboten. Gesunder Menschenverstand wird vorausgesetzt.</li>
+            <li>§1.7 | Teammitglieder im Team-Outfit sind im Roleplay zu ignorieren, sofern sie euch nicht direkt ansprechen.</li>
+            <li>§1.8 | Eigenwerbung, zum Beispiel fuer Streams, ist ohne entsprechende Rolle nicht gestattet.</li>
+            <li>§1.9 | Bugs oder Glitches duerfen nicht ausgenutzt werden und muessen umgehend dem Support gemeldet werden. Verstoesse koennen je nach Schwere zu Verwarnungen oder einem Bann fuehren, inklusive Duping.</li>
+            <li>§1.10 | Die Nutzung von unerlaubten Mods, Scripts oder Exploits ist streng verboten. Ebenso ist die Doppelbelegung von Tasten, zum Beispiel Medikit und Weste, untersagt. Verstoesse koennen bis zum permanenten Ausschluss fuehren.</li>
+            <li>§1.11 | Sexuelle Belaestigung, Erniedrigung oder Demuetigung sind im RP verboten. Diskriminierung jeglicher Art, insbesondere aufgrund von Sexualitaet, ist untersagt. Obszöne Aeusserungen gegenueber Frauen fuehren zu einem direkten Bann.</li>
+            <li>§1.12 | Die Projektleitung behaelt sich das Recht vor, Spieler jederzeit vom Projekt auszuschliessen, wenn diese nicht als community- oder roleplayfaehig eingeschaetzt werden.</li>
+            <li>§1.13 | Beleidigungen sind nur eingeschraenkt erlaubt und muessen im RP-Kontext bleiben. Wiederholte, uebertriebene oder OOC-getriggerte Beleidigungen sind verboten und koennen zu einem Ausschluss fuehren. Rassismus sowie jegliche Diskriminierung sind streng untersagt.</li>
+            <li>§1.14 | Herkunft oder Stimme duerfen nicht diskriminiert werden. Juengere Spieler sind gleich zu behandeln. Im RP zaehlt ausschliesslich das gespielte Alter.</li>
+            <li>§1.15 | Waehrend eines Gangwars ist es erlaubt, sich gemeinsam im Talk aufzuhalten.</li>
+            <li>§1.16 | Fahrzeuge aus externen Kaeufen duerfen gehandelt werden, sofern ein gueltiger Kaufvertrag vorliegt. Waehrend spezieller Events sind auch IC-basierte Kaeufe und Tauschaktionen erlaubt.</li>
+            <li>§1.17 | Echtgeld-Items duerfen nicht entzogen werden. Echtgeldhandel ist untersagt. Das Ergaunern solcher Items durch Betrug ist ebenfalls verboten.</li>
+          </ol>
+          <div class="rule-subtitle">§1.18 Erlaubte &amp; Verbotene Mods</div>
+          <ol class="rule-list">
+            <li>Erlaubt: NVEs, Tracer und Tracer NVEs, Waffenskins, Minimaps, PedLights und PedLight NVEs.</li>
+            <li>Verboten: FPS-Boost-Mods, die Objekte entfernen, zum Beispiel Baeume, Steine oder Gebaeude.</li>
+            <li>Verboten: NoBush, NoWater oder aehnliche Vorteile.</li>
+            <li>Verboten: KI- oder Gameplay-veraendernde Mods, zum Beispiel NoReload, veraendertes Fahrzeughandling oder groessere Hitboxen.</li>
+            <li>Verboten: NoTracer.</li>
+            <li>Ausnahme: Ped-Lights sind erlaubt.</li>
+          </ol>
+          <div class="rule-subtitle">Analyse-Regeln</div>
+          <ol class="rule-list">
+            <li>Vor einer Analyse muessen alle erforderlichen Programme aktiv sein.</li>
+            <li>Analysen erfolgen ausschliesslich ueber Echo. Eine Verweigerung fuehrt zu einem permanenten Bann.</li>
+            <li>Die Aufnahmepflicht gilt dauerhaft.</li>
+            <li>Nicht nachvollziehbare oder geloeschte verdaechtige Dateien koennen zu einem Bann fuehren.</li>
+            <li>Analysten sind nicht verpflichtet, Beweise vorzulegen.</li>
+            <li>Bei einem Discord-Wechsel muss umgehend ein Analyse-Ticket erstellt werden.</li>
+          </ol>
+          <ol class="rule-list" start="19">
+            <li>§1.19 | Die Projektleitung kann Teammitglieder jederzeit ohne Angabe von Gruenden aus dem Team entfernen.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule">
+      <button class="rule-button" type="button" aria-expanded="false">
+        <span class="rule-title">§ 2. Support</span>
+        <span class="rule-icon">+</span>
+      </button>
+      <div class="rule-content">
+        <div class="rule-content-inner">
+          <ol class="rule-list">
+            <li>§2.1 | Die Nutzung des Supports wird genau ueberwacht. Missbrauch kann zu einem Ausschluss aus der Community fuehren.</li>
+            <li>§2.2 | Der Support ist stets sachlich und respektvoll zu fuehren. Provokationen oder unangemessenes Verhalten sind zu vermeiden.</li>
+            <li>§2.3 | Regelverstoesse koennen nur innerhalb von 24 Stunden gemeldet werden. Nach Ablauf dieser Frist ist eine Meldung nicht mehr gueltig.</li>
+            <li>§2.4 | Im Support ist ausschliesslich die deutsche Sprache zu verwenden.</li>
+            <li>§2.5 | Supportgespraeche duerfen weder gestreamt noch veroeffentlicht werden.</li>
+            <li>§2.6 | Ein Support darf erst nach Abschluss der laufenden Roleplay-Situation betreten werden, zum Beispiel nach dem Ausspielen einer Verletzung oder dem Tod. Bewusstlosigkeit beendet die Situation nicht, sondern schraenkt nur die aktive Teilnahme ein. Waehrend der laufenden Situation werden Regelverstoesse nicht angesprochen, sondern ausgespielt. Bei Verstoss gegen diese Regel verfaellt der Anspruch auf Support. Ausnahmen gelten bei eindeutigem Trolling, offensichtlichem Modding oder in besonderen Bug-Faellen.</li>
+            <li>§2.7 | Die Entscheidung des verantwortlichen Supporters ist bindend. Sollte Unzufriedenheit bestehen, kann eine zweite Meinung eingeholt werden.</li>
+            <li>§2.8 | Jeder Spieler hat das Recht, eine hoehere Instanz anzufordern. Missbraeuchliche Anfragen ohne nachvollziehbaren Grund koennen jedoch Konsequenzen nach sich ziehen, siehe §2.1.</li>
+            <li>§2.9 | Das direkte Anschreiben von Teammitgliedern bezueglich Supportfaellen ist nicht erlaubt. Support wird ausschliesslich ueber den Discord abgewickelt. Das unnoetige Markieren oder Pingen der Projektleitung fuehrt zu Sanktionen, zum Beispiel Timeout, und ist ausschliesslich dem Team vorbehalten.</li>
+            <li>§2.10 | Sobald sich ein Spieler im Support-Warteraum befindet, muss dies im Spiel klar erkennbar sein, zum Beispiel Haende heben und zur Wand drehen. Andere Spieler duerfen dadurch nicht in ihrer RP-Situation gestoert werden. Falls noetig, ist das Ausloggen erlaubt, sofern §2.6 nicht verletzt wird. Die Nutzung von "/afk" ist verpflichtend.</li>
+            <li>§2.11 | Das wiederholte Erstellen von Tickets zum gleichen Sachverhalt, also Spam, fuehrt dazu, dass der Support fuer den betreffenden Spieler nicht mehr bearbeitet wird.</li>
+            <li>§2.12 | Der Support stellt einen Out-of-Character-Bereich dar, in dem eine faire Loesung fuer alle Beteiligten gefunden werden soll. Unhoeflichkeit, Luegen oder respektloses Verhalten koennen bis hin zu einem permanenten Ausschluss aus der Community fuehren. Emotionen wie Frust oder Aggression sind im Support unangebracht. Bei Fehlverhalten kann der Support sofort beendet werden, wodurch der Anspruch verfaellt.</li>
+            <li>§2.13 | Kleinere Regelverstoesse werden im Roleplay selbst ausgespielt und muessen nicht im Support gemeldet werden. In solchen Faellen kann eine Warn ausgesprochen werden. Beispiel: gefesselt von vorne.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule">
+      <button class="rule-button" type="button" aria-expanded="false">
+        <span class="rule-title">§ 3. Roleplay</span>
+        <span class="rule-icon">+</span>
+      </button>
+      <div class="rule-content">
+        <div class="rule-content-inner">
+          <ol class="rule-list">
+            <li>§3.1 | RP-Situationen sind grundsaetzlich vollstaendig auszuspielen, bevor ein Supportfall eroeffnet wird. Das Verlassen des Spiels waehrend einer laufenden Situation ist untersagt und wird als Combat Logging beziehungsweise RP-Flucht bestraft.</li>
+            <li>§3.2 | Wird eine laufende Roleplay-Situation durch einen Serverneustart oder technische Probleme unterbrochen, sind alle beteiligten Spieler verpflichtet, an den urspruenglichen Ort der Situation zurueckzukehren. Personen, die vor dem Neustart bewusstlos waren, duerfen nicht weiter teilnehmen. In den 30 Minuten vor einem geplanten Restart duerfen keine neuen RP-Situationen begonnen werden.</li>
+            <li>§3.3 | Die Nutzung von Musik oder Soundboards ist nur innerhalb einer maximalen Reichweite von 3 Metern erlaubt. Ausnahmen gelten in abgesprochenen Gruppen oder geschlossenen Runden sowie in Clubs oder Bars, wenn dort eine DJ-Funktion ausgefuehrt wird und alle Beteiligten zustimmen.</li>
+            <li>§3.4 | An stark frequentierten Orten wie dem Hauptplatz, LSMD und LSPD gilt eine Sprachbegrenzung von 8 Metern. Sollte diese ueberschritten werden, ist hoeflich darauf hinzuweisen, zum Beispiel durch eine Bitte um leisere Kommunikation. Formulierungen wie "auf 8 Meter sprechen" sind OOC und daher zu vermeiden. Bei wiederholtem Missachten kann der Support eingeschaltet werden.</li>
+            <li>§3.5 | AFK-Zeiten muessen immer ueber /afk [Grund] oder die F8-Konsole mit Angabe eines Grundes angekuendigt werden. AFK-Spieler duerfen nicht durchsucht, beraubt oder angegriffen werden, ausser es bestehen ausdruecklich geregelte Ausnahmen. Die AFK-Kennzeichnung ist auch im Support verpflichtend.</li>
+            <li>§3.6 | Roleplay mit medizinischem Hintergrund ist zwingend auszuspielen. Sanitaeter und medizinisches Personal sind dabei respektvoll zu behandeln, solange dies gegenseitig geschieht.</li>
+            <li>§3.7 | Spieler mit vollstaendiger Gesichtsverdeckung duerfen nicht anhand von Stimme oder Akzent identifiziert werden. Eine Erkennung ist ausschliesslich visuell moeglich. Stimmverzerrer duerfen genutzt werden. Als Vollmaskierung gelten alle Items, die das Gesicht weitgehend verdecken, zum Beispiel Sturmhauben, Masken oder Stoffbedeckungen. Teilweise Gesichtsbedeckungen wie Bandanas zaehlen nicht dazu. Fraktionen koennen ueber Kleidung erkannt werden, einzelne Mitglieder jedoch nicht.</li>
+            <li>§3.8 | Bewusstlose oder verstorbene Charaktere duerfen weder angesprochen, beleidigt noch versteckt werden. Sie duerfen jedoch transportiert werden, um sie fuer Mediziner zugaenglich zu machen oder ins LSMD zu bringen, sofern passende Transportmoeglichkeiten vorhanden sind.</li>
+            <li>§3.9 | Das Entnehmen von Gegenstaenden bewusstloser Personen ist grundsaetzlich untersagt. Eine Ausnahme besteht nur bei RP-bezogenem Hintergrund nach einer Wiederbelebung oder bei polizeilichen Massnahmen zur Eigensicherung, welche vorher angekuendigt werden muessen.</li>
+            <li>§3.10 | Zivilisten duerfen in Gruppen von maximal fuenf Personen agieren. Dies ist nur erlaubt, wenn entweder eine einheitliche Kleidung getragen wird oder mindestens zwei deutlich erkennbare gemeinsame Kleidungsmerkmale vorhanden sind. Das Betreten illegaler Routen ist fuer Zivilisten verboten.</li>
+            <li>§3.11 | Drive-By-Aktionen sind sowohl von Fahrzeug zu Fahrzeug als auch von Fahrzeug auf Personen gestattet.</li>
+            <li>§3.12 | Als Sperr- und Todeszonen gelten unter anderem das LSPD, Sheriff Department und FIB Gebaeude inklusive Innenraeume, Garage und Dach, das Staatsgefaengnis ohne Zellentrakt, Army Gelaende, Anwesen, Ganggebiete, Chapter, illegale Routen sowie durch Staatsfraktionen markierte Sperrzonen. In diesen Bereichen darf die zustaendige Staatsfraktion ohne vorherige Warnung auf Beteiligte oder Zuschauer reagieren.</li>
+            <li>§3.13 | Das eigene Leben besitzt hoechste Prioritaet und muss stets geschuetzt werden. Wird eine Waffe auf einen gerichtet, ist es untersagt, selbst eine Waffe zu ziehen oder Nahkampfangriffe auszufuehren.</li>
+            <li>§3.14 | Waehrend aktiver Gefechte ist die Nutzung von Emotes, wie beispielsweise Hinlegen, nicht erlaubt.</li>
+            <li>§3.15 | Staatliche Organisationen duerfen nicht angegriffen oder gestuermt werden.</li>
+            <li>§3.16 | Es ist streng verboten, Geiseln absichtlich hungern oder verdursten zu lassen.</li>
+            <li>§3.17 | Bei allgemeinen Verkehrskontrollen und entsprechenden Anhalteaufforderungen duerfen bei Flucht ohne weitere Ankuendigung die Reifen beschossen werden. Auch Gegenfeuer auf Reifen ist erlaubt.</li>
+            <li>§3.18 | Durchsuchungen im Rahmen von Verkehrskontrollen sind nur bei nachvollziehbaren Gruenden erlaubt, wie etwa Waffenbesitz, Maskierung, aggressivem Verhalten oder fehlender Kooperation. Der reine fehlende Fuehrerschein rechtfertigt keine Durchsuchung. An Grenzposten sind Durchsuchungen jederzeit erlaubt.</li>
+            <li>§3.19 | Der Einsatz des Tasers ist ohne vorherige Ankuendigung erlaubt und zaehlt nicht als Schusscall.</li>
+            <li>§3.20 | Spezialeinheiten duerfen eigenstaendig nur groessere Raubueberfaelle wie Bank, Juwelier, Labor oder Yacht uebernehmen. Kleinere Raube werden ausschliesslich vom LSPD bearbeitet. Mehrere Einheiten duerfen nicht gleichzeitig dasselbe Ziel anfahren. Spezialeinheiten duerfen im aktiven Dienst maskiert agieren.</li>
+            <li>§3.21 | Provokatives Verhalten gegenueber Polizei oder Fraktionen sowie sogenanntes Copbaiting oder Fraktionsbaiting ist untersagt und wird sanktioniert. Auch das absichtliche Missbrauchen von Notrufen faellt darunter.</li>
+            <li>§3.22 | Safezones sind Bereiche, in denen keinerlei Gewalt, Schuesse, Schlaege oder kriminelle Handlungen wie Raub oder Durchsuchungen stattfinden duerfen. Dazu zaehlen LSMD mit 200 Metern Umfeld, Flughafen, Hauptplatz, Clubs, Bars, staatliche Gebaeude mit 200 Metern Umfeld, Tattoo-Studios, Tuner, Kleidungsgeschaefte, Schoenheitskliniken, legale Routen sowie die FFA-Arena. Diese Zonen koennen nur durch besonders begruendetes RP aufgehoben werden. Staatliche Festnahmen bleiben erlaubt. Innerhalb von 200 Metern zu staatlichen Gebaeuden ist jeglicher Beschuss dauerhaft untersagt.</li>
+            <li>§3.23 | Inoffizielle Fraktionen duerfen taeglich einen kleinen sowie einen grossen Raub durchfuehren. Offizielle Fraktionen duerfen bis zu drei kleine und drei grosse Raube starten. Raube ohne Geiseln sind nicht gestattet.</li>
+            <li>§3.24 | Bei Geiselnahmen und Ueberfaellen gelten besondere Regeln: Verhandlungsfuehrer duerfen niemals als Geisel genommen werden. Fake- oder freiwillige Geiseln sind verboten. Kooperative Geiseln duerfen nicht grundlos getoetet werden. Pro Geisel ist nur eine Forderung erlaubt, maximal 15.000 Dollar, beim Chief des LSPD bis zu 30.000 Dollar. Unrealistische Forderungen sind untersagt. Das Leben der Geisel steht immer im Vordergrund und darf nicht unnoetig gefaehrdet werden. Geiselnahmen gelten als Schusseskalation, dennoch ist zuerst Verhandlung Pflicht.</li>
+            <li>§3.25 | Werbung ueber Ingame-Dienste wie Lifinvader oder Gelbe Seiten darf nicht fuer provokante oder hetzerische Aussagen gegen staatliche oder kriminelle Gruppen genutzt werden.</li>
+            <li>§3.26 | Spieler in aktiven legalen Berufen sind waehrend ihrer Taetigkeit geschuetzt und duerfen nicht angegriffen werden, solange diese Regel nicht missbraucht wird.</li>
+            <li>§3.27 | Nach einer Stabilisierung darf am Boden gesprochen werden, jedoch ist respektloses Verhalten oder beleidigender Trash Talk streng verboten.</li>
+            <li>§3.28 | Das Angeln ohne gueltigen Angelschein ist illegal. Wird jemand vom LSPD dabei erwischt, duerfen alle gefangenen Fische beschlagnahmt werden.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ruleButtons = document.querySelectorAll(".rule-button");
+
+    ruleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const rule = button.parentElement;
+        const isActive = rule.classList.contains("active");
+
+        rule.classList.toggle("active");
+        button.setAttribute("aria-expanded", String(!isActive));
+      });
+    });
+  </script>
+</body>
+</html>
